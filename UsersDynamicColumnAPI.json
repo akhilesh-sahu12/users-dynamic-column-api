@@ -1,0 +1,203 @@
+{
+  "info": {
+    "_postman_id": "a6f6f5e0-1234-4abc-9def-123456789abc",
+    "name": "Users Dynamic Column API",
+    "description": "Test cases for dynamic column fetch API (JdbcTemplate based)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TC-01 Happy Path - Multiple Columns",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users?fields=userId,customerId,username,status,lastLogin&limit=5&offset=0",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users"],
+          "query": [
+            { "key": "fields", "value": "userId,customerId,username,status,lastLogin" },
+            { "key": "limit", "value": "5" },
+            { "key": "offset", "value": "0" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-02 Single Column",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users?fields=username&limit=5",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users"],
+          "query": [
+            { "key": "fields", "value": "username" },
+            { "key": "limit", "value": "5" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-03 All Columns",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users?fields=userId,customerId,username,email,phone,status,country,city,accountType,isActive,createdAt,updatedAt,createdBy,updatedBy,lastLogin&limit=2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users"],
+          "query": [
+            {
+              "key": "fields",
+              "value": "userId,customerId,username,email,phone,status,country,city,accountType,isActive,createdAt,updatedAt,createdBy,updatedBy,lastLogin"
+            },
+            { "key": "limit", "value": "2" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-04 Invalid Column",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users?fields=userId,password,status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users"],
+          "query": [
+            { "key": "fields", "value": "userId,password,status" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-05 SQL Injection Attempt",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users?fields=userId,username;DROP TABLE users;",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users"],
+          "query": [
+            {
+              "key": "fields",
+              "value": "userId,username;DROP TABLE users;"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-06 Empty Fields",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users?fields=&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users"],
+          "query": [
+            { "key": "fields", "value": "" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-07 Duplicate Fields",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users?fields=userId,userId,username,username",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users"],
+          "query": [
+            {
+              "key": "fields",
+              "value": "userId,userId,username,username"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-08 Whitespace Fields",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users?fields= userId , username , status ",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users"],
+          "query": [
+            {
+              "key": "fields",
+              "value": " userId , username , status "
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-09 Offset Pagination",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users?fields=userId,username&limit=2&offset=2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users"],
+          "query": [
+            { "key": "fields", "value": "userId,username" },
+            { "key": "limit", "value": "2" },
+            { "key": "offset", "value": "2" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-10 Performance - Large Limit",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users?fields=userId,customerId&limit=10000",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users"],
+          "query": [
+            { "key": "fields", "value": "userId,customerId" },
+            { "key": "limit", "value": "10000" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-11 Metadata - Valid Columns",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/users/columns",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "users", "columns"]
+        }
+      }
+    }
+  ]
+}
